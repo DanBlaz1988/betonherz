@@ -11,16 +11,16 @@
 <meta property="og:title" content="Betonherz DE – Songs für Mütter, Väter und ihre Kinder">
 <meta property="og:description" content="Deutsche Songs über Familie. Und ein persönliches Lied, geschrieben für einen einzigen Menschen.">
 <meta property="og:url" content="https://www.betonherz.eu/">
-<meta property="og:image" content="https://www.betonherz.eu/hero.webp">
+<meta property="og:image" content="https://www.betonherz.eu/hero-familie.webp">
 <meta property="og:image:type" content="image/webp">
-<meta property="og:image:width" content="1536">
-<meta property="og:image:height" content="1024">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="951">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f1e9">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/hero.webp" as="image">
+<link rel="preload" href="/hero-familie.webp" as="image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Betonherz","url":"https://www.betonherz.eu/","genre":"Deutsche Musik","sameAs":["https://www.youtube.com/@Betonherz.Productions","https://open.spotify.com/artist/0hQ6eN0qO0Z3ib9hvXk4VI","https://music.apple.com/de/artist/betonherz-de/1887971654","https://www.tiktok.com/@betonherz.de","https://www.instagram.com/betonherz.de","https://music.amazon.de/artists/B0GTXBV1F4"]}</script>
 <style>
 @font-face{font-family:"Archivo Black";src:url("/fonts/archivo-black.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -43,23 +43,24 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0}
 
 /* hero */
-.hero{position:relative;min-height:min(94svh,900px);display:flex;align-items:flex-end;overflow:hidden;background:var(--dark)}
-.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,19,14,.34) 0%,rgba(26,19,14,.06) 26%,rgba(26,19,14,.80) 70%,rgba(26,19,14,.94) 90%,var(--bg) 100%)}
-.hero__inner{position:relative;z-index:1;width:100%;padding-block:clamp(2.5rem,8vw,5rem)}
-.hero .eyebrow{color:var(--gold)}
-.hero h1{font-size:clamp(2.5rem,11vw,6.5rem);line-height:.92;letter-spacing:-.02em;color:#fbf7f0;text-shadow:0 2px 40px rgba(0,0,0,.5)}
-.hero h1 em{font-style:normal;color:var(--amber2)}
-.hero__claim{margin:1.1rem 0 .7rem;font-size:clamp(1.15rem,1rem + 1vw,1.75rem);font-weight:700;color:#fbf7f0;max-width:22ch;line-height:1.25}
-.hero__sub{margin:0 0 1.6rem;font-size:clamp(1rem,.95rem + .35vw,1.15rem);color:#e3d9cc;max-width:42ch}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.8rem;padding:0;list-style:none}
-.chips li{font-size:.76rem;font-weight:600;letter-spacing:.02em;padding:.42rem .85rem;border-radius:999px;background:rgba(251,247,240,.14);border:1px solid rgba(251,247,240,.26);color:#f3ece2}
+.hero{position:relative;min-height:min(96svh,940px);display:flex;align-items:center;overflow:hidden;background:var(--bg2);padding-block:clamp(4.5rem,10vw,6rem)}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,241,233,0) 62%,rgba(246,241,233,.55) 86%,var(--bg) 100%)}
+.hero__inner{position:relative;z-index:1;width:100%}
+.hero__card{background:rgba(255,252,247,.80);backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1);border:1px solid rgba(255,255,255,.6);border-radius:22px;padding:clamp(1.5rem,4vw,2.6rem);max-width:33rem;box-shadow:0 18px 50px rgba(50,34,20,.16)}
+.hero .eyebrow{color:var(--amber);margin-bottom:.8rem}
+.hero h1{font-size:clamp(2.3rem,9vw,4.2rem);line-height:.94;letter-spacing:-.02em;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero__claim{margin:1rem 0 .7rem;font-size:clamp(1.12rem,1rem + .9vw,1.55rem);font-weight:700;color:var(--ink);max-width:22ch;line-height:1.25}
+.hero__sub{margin:0 0 1.4rem;font-size:clamp(.98rem,.95rem + .3vw,1.1rem);color:var(--muted);max-width:42ch}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.6rem;padding:0;list-style:none}
+.chips li{font-size:.75rem;font-weight:600;padding:.4rem .8rem;border-radius:999px;background:rgba(36,28,22,.055);border:1px solid var(--line);color:var(--muted)}
 .hero__cta{display:flex;flex-wrap:wrap;gap:.75rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1.9rem;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid transparent;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
 .btn--primary{background:var(--amber);color:#fff}
 .btn--primary:hover{background:#b1551a}
-.btn--onimg{background:rgba(251,247,240,.1);border-color:rgba(251,247,240,.42);color:#fbf7f0}
-.btn--onimg:hover{border-color:var(--gold);color:var(--gold)}
+.btn--onimg{background:rgba(255,255,255,.55);border-color:var(--line);color:var(--ink)}
+.btn--onimg:hover{border-color:var(--amber);color:var(--amber)}
 .btn--ink{background:var(--ink);color:var(--bg)}
 .btn--ink:hover{background:#3b2d23}
 .btn--quiet{background:transparent;border-color:var(--line);color:var(--ink)}
@@ -102,17 +103,6 @@ h2{font-size:clamp(1.75rem,1.3rem + 2.2vw,3rem);line-height:1.04;letter-spacing:
 .band__more:hover{border-bottom-color:var(--gold)}
 .band__note{margin:1.1rem 0 0;font-size:.86rem;color:#a89a8b;max-width:52ch}
 
-/* albums */
-.albums{display:grid;gap:1.2rem;grid-template-columns:1fr;margin-top:clamp(2rem,5vw,2.75rem)}
-@media(min-width:720px){.albums{grid-template-columns:1fr 1fr;gap:1.6rem}}
-.card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.card__body{padding:1.3rem;display:flex;flex-direction:column;flex:1}
-.card__badge{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:.6rem}
-.card h3{font-size:1.25rem;line-height:1.1}
-.card__meta{margin:.5rem 0 0;color:var(--muted);font-size:.93rem}
-.card .btn{margin-top:1.3rem;align-self:flex-start}
-
 /* links */
 .links{display:grid;gap:.6rem;max-width:620px;margin-top:clamp(1.8rem,4vw,2.4rem)}
 .link{display:flex;align-items:center;gap:1rem;padding:.95rem 1.25rem;background:var(--panel);border:1px solid var(--line2);border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:border-color .18s ease,transform .18s ease}
@@ -133,9 +123,10 @@ footer{border-top:1px solid var(--line2);padding-block:2.4rem}
 </head>
 <body>
 <header class="hero">
-  <img class="hero__img" src="/hero.webp" alt="" fetchpriority="high" decoding="async">
+  <img class="hero__img" src="/hero-familie.webp" alt="" fetchpriority="high" decoding="async">
   <div class="hero__inner">
     <div class="wrap">
+     <div class="hero__card">
       <p class="eyebrow">Deutsche Songs &middot; Für Mütter, Väter und ihre Kinder</p>
       <h1>Betonherz <em>DE</em></h1>
       <p class="hero__claim">Für jeden Vater. Für jede Mutter. Für ihre Kinder.</p>
@@ -150,6 +141,7 @@ footer{border-top:1px solid var(--line2);padding-block:2.4rem}
         <a class="btn btn--primary" href="#lieder">Persönliches Lied</a>
         <a class="btn btn--onimg" href="#songs">Zuerst anhören</a>
       </div>
+     </div>
     </div>
   </div>
 </header>
@@ -226,39 +218,6 @@ footer{border-top:1px solid var(--line2);padding-block:2.4rem}
     </div>
   </section>
 
-  <section class="section section--line reveal" id="alben">
-    <div class="wrap">
-      <p class="eyebrow">Alben</p>
-      <div class="albums">
-        <article class="card">
-          <img src="/album-1.webp" alt="Albumcover Zwischen Beton und Himmel" loading="lazy" decoding="async" width="800" height="800">
-          <div class="card__body">
-            <p class="card__badge">Album 1 &middot; Überall verfügbar</p>
-            <h3>Zwischen Beton und Himmel</h3>
-            <p class="card__meta">16 Tracks</p>
-            <a class="btn btn--quiet" href="https://open.spotify.com/artist/0hQ6eN0qO0Z3ib9hvXk4VI" target="_blank" rel="noopener noreferrer">Streamen</a>
-          </div>
-        </article>
-        <article class="card">
-          <img src="/album-2.webp" alt="Albumcover Betonkinder" loading="lazy" decoding="async" width="800" height="800">
-          <div class="card__body">
-            <p class="card__badge">Album 2 &middot; In Arbeit</p>
-            <h3>Betonkinder</h3>
-            <p class="card__meta">Neue Songs zuerst auf YouTube.</p>
-            <a class="btn btn--quiet" href="https://www.youtube.com/@Betonherz.Productions" target="_blank" rel="noopener noreferrer">Auf YouTube ansehen</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--line about reveal">
-    <div class="wrap">
-      <p class="eyebrow">Über Betonherz</p>
-      <p>Betonherz schreibt kinoreife deutsche Songs zwischen Härte und Zärtlichkeit. Ehrliche Texte, rohe Atmosphären &ndash; Gefühl vor Perfektion, Echtheit vor Trend. Musik für Nächte, die bleiben.</p>
-    </div>
-  </section>
-
   <section class="section section--line reveal" id="hoeren">
     <div class="wrap">
       <p class="eyebrow">Überall hören</p>
@@ -288,6 +247,13 @@ footer{border-top:1px solid var(--line2);padding-block:2.4rem}
           Amazon Music
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--line about reveal">
+    <div class="wrap">
+      <p class="eyebrow">Über Betonherz</p>
+      <p>Betonherz schreibt kinoreife deutsche Songs zwischen Härte und Zärtlichkeit. Ehrliche Texte, rohe Atmosphären &ndash; Gefühl vor Perfektion, Echtheit vor Trend. Musik für Nächte, die bleiben.</p>
     </div>
   </section>
 
