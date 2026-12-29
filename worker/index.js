@@ -6,11 +6,11 @@ const FROM = 'Betonherz <contact@betonherz.eu>';
 const line = (v, max) =>
   String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').trim().slice(0, max);
 
-async function send(mail) {
+async function send(env, mail) {
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ from: FROM, ...mail }),
@@ -19,17 +19,21 @@ async function send(mail) {
   if (!r.ok) throw new Error(`Resend answered ${r.status}`);
 }
 
-module.exports = async (req, res) => {
-  const go = (status) => {
-    res.statusCode = 303;
-    res.setHeader('Location', `/widerrufen.html?status=${status}#status`);
-    res.setHeader('Cache-Control', 'no-store');
-    res.end();
-  };
+const go = (status) =>
+  new Response(null, {
+    status: 303,
+    headers: { Location: `/widerrufen?status=${status}#status`, 'Cache-Control': 'no-store' },
+  });
 
+async function widerruf(req, env) {
   if (req.method !== 'POST') return go('start');
 
-  const b = req.body || {};
+  let b;
+  try {
+    b = Object.fromEntries(await req.formData());
+  } catch {
+    return go('eingabe');
+  }
   if (line(b.website, 10)) return go('fehler'); // filled only by bots
 
   const name = line(b.name, 100);
@@ -46,14 +50,14 @@ module.exports = async (req, res) => {
     `Eingegangen am: ${when} (Uhrzeit in Deutschland)`;
 
   try {
-    await send({ to: [OWNER], reply_to: email, subject: 'Widerruf eingegangen', text: content });
+    await send(env, { to: [OWNER], reply_to: email, subject: 'Widerruf eingegangen', text: content });
   } catch (e) {
     console.error('Widerruf: owner mail failed:', e.message);
     return go('fehler');
   }
 
   try {
-    await send({
+    await send(env, {
       to: [email],
       reply_to: OWNER,
       subject: 'Eingangsbestätigung deines Widerrufs',
@@ -69,4 +73,10 @@ module.exports = async (req, res) => {
     return go('ohne-mail');
   }
   return go('ok');
+}
+
+export default {
+  fetch(req, env) {
+    return new URL(req.url).pathname === '/api/widerruf' ? widerruf(req, env) : env.ASSETS.fetch(req);
+  },
 };
