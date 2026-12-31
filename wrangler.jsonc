@@ -1,7 +1,7 @@
 {
   // Cloudflare Worker: serves public/ and answers /api/widerruf.
   // `name` must match the project name in the Cloudflare dashboard.
-  "name": "betonherz",
+  "name": "betonherzz",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
